@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --earth-green: #2D5A3D;
+  --earth-brown: #8B5E3C;
+  --earth-terracotta: #9F593B;
+  --sky-blue: #87CEEB;
+  --cream: #F4F0E9;
+  --foreground: #1a1a1a;
+  --background: #F4F0E9;
+}
+
+.dark {
+  --foreground: #e8e4dd;
+  --background: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-earth-cream dark:bg-gray-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-earth-brown/40 dark:bg-earth-terracotta/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-earth-brown dark:bg-earth-terracotta;
+}
